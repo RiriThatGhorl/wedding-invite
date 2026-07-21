@@ -1,0 +1,594 @@
+<!-- Mock Wedding E-Invite with RSVP -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#2E3A2C;
+    --sage:#5C6F5A;
+    --mist:#8FA08B;
+    --ivory:#FAF7F0;
+    --linen:#F1ECE1;
+    --gold:#B49A5E;
+    --display:'Cormorant Garamond', Georgia, serif;
+    --body:'Jost', 'Segoe UI', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  .invite-root{
+    font-family:var(--body);
+    background:var(--pine);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 12px;
+    color:var(--pine);
+  }
+  /* ---------- ENVELOPE ---------- */
+  .envelope-stage{
+    text-align:center;
+    color:var(--ivory);
+    max-width:420px;
+    width:100%;
+  }
+  .envelope{
+    background:var(--linen);
+    border:1px solid var(--gold);
+    border-radius:6px;
+    padding:56px 28px;
+    position:relative;
+    cursor:pointer;
+    transition:transform .3s ease;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .envelope:hover{transform:translateY(-4px)}
+  .envelope:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  .env-names{
+    font-family:var(--display);
+    font-size:30px;
+    letter-spacing:.14em;
+    color:var(--pine);
+    text-transform:uppercase;
+  }
+  .env-sub{
+    margin-top:10px;
+    font-size:12px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+  .seal{
+    width:74px;height:74px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #6f8264, var(--sage) 60%, #47573f);
+    border:2px solid var(--gold);
+    margin:30px auto 0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);
+    font-size:26px;
+    color:var(--ivory);
+    letter-spacing:.05em;
+    box-shadow:0 6px 16px rgba(0,0,0,.25), inset 0 2px 6px rgba(255,255,255,.25);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.06)}
+  }
+  .tap-hint{
+    margin-top:22px;
+    font-size:12px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--mist);
+  }
+  /* ---------- CARD ---------- */
+  .card{
+    display:none;
+    background:var(--ivory);
+    max-width:560px;
+    width:100%;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 24px 70px rgba(0,0,0,.4);
+    animation:rise .7s ease both;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(26px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card{animation:none}
+    .seal{animation:none}
+  }
+  .card-inner{padding:52px 34px 44px;text-align:center}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .leaf-rule{
+    display:flex;align-items:center;gap:12px;
+    justify-content:center;
+    margin:22px auto;
+  }
+  .leaf-rule::before,.leaf-rule::after{
+    content:'';
+    height:1px;width:70px;
+    background:linear-gradient(to right, transparent, var(--gold));
+  }
+  .leaf-rule::after{
+    background:linear-gradient(to left, transparent, var(--gold));
+  }
+  .leaf-rule svg{width:20px;height:20px;fill:var(--sage)}
+  .names{
+    font-family:var(--display);
+    font-size:52px;
+    font-weight:500;
+    color:var(--pine);
+    line-height:1.1;
+  }
+  .amp{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:34px;
+    color:var(--gold);
+    display:block;
+    margin:6px 0;
+  }
+  .intro{
+    margin-top:26px;
+    font-size:15px;
+    font-weight:300;
+    color:var(--sage);
+    line-height:1.8;
+    max-width:380px;
+    margin-left:auto;margin-right:auto;
+  }
+  .when-where{
+    margin-top:34px;
+    display:grid;
+    gap:22px;
+  }
+  .ww-block .ww-label{
+    font-size:10px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:8px;
+  }
+  .ww-block .ww-main{
+    font-family:var(--display);
+    font-size:24px;
+    color:var(--pine);
+  }
+  .ww-block .ww-sub{
+    font-size:13px;
+    font-weight:300;
+    color:var(--sage);
+    margin-top:4px;
+  }
+  .details-strip{
+    margin-top:36px;
+    background:var(--linen);
+    border-top:1px solid #E3DCCB;
+    border-bottom:1px solid #E3DCCB;
+    padding:20px 16px;
+    display:flex;
+    justify-content:center;
+    gap:34px;
+    flex-wrap:wrap;
+  }
+  .detail-item{max-width:150px}
+  .detail-item .d-label{
+    font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+  }
+  .detail-item .d-val{
+    font-size:13px;color:var(--pine);margin-top:6px;font-weight:400;line-height:1.5;
+  }
+  /* ---------- RSVP ---------- */
+  .rsvp{
+    margin-top:40px;
+    text-align:left;
+    background:#fff;
+    border:1px solid #E9E3D5;
+    border-radius:8px;
+    padding:28px 24px;
+  }
+  .rsvp h3{
+    font-family:var(--display);
+    font-size:28px;
+    text-align:center;
+    color:var(--pine);
+    font-weight:500;
+  }
+  .rsvp .deadline{
+    text-align:center;
+    font-size:12px;
+    color:var(--sage);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    margin-top:6px;
+  }
+  .field{margin-top:18px}
+  .field label{
+    display:block;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:7px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #D8D2C2;
+    border-radius:6px;
+    font-family:var(--body);
+    font-size:15px;
+    color:var(--pine);
+    background:var(--ivory);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--sage);
+    border-color:var(--sage);
+  }
+  .attend-toggle{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:7px;
+  }
+  .attend-toggle button{
+    padding:13px 8px;
+    border:1px solid #D8D2C2;
+    background:var(--ivory);
+    border-radius:6px;
+    font-family:var(--body);
+    font-size:14px;
+    letter-spacing:.06em;
+    color:var(--sage);
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+  .attend-toggle button.selected{
+    background:var(--sage);
+    border-color:var(--sage);
+    color:var(--ivory);
+  }
+  .attend-toggle button:focus-visible{outline:2px solid var(--gold)}
+  .submit-btn{
+    margin-top:24px;
+    width:100%;
+    padding:15px;
+    background:var(--pine);
+    color:var(--ivory);
+    border:none;
+    border-radius:6px;
+    font-family:var(--body);
+    font-size:13px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--sage)}
+  .submit-btn:disabled{opacity:.5;cursor:wait}
+  .form-msg{
+    margin-top:14px;
+    text-align:center;
+    font-size:13px;
+    min-height:18px;
+  }
+  .form-msg.ok{color:var(--sage)}
+  .form-msg.err{color:#A05B44}
+  .thanks{
+    text-align:center;
+    padding:26px 10px 10px;
+  }
+  .thanks .t-head{
+    font-family:var(--display);
+    font-size:30px;
+    color:var(--pine);
+  }
+  .thanks p{margin-top:10px;font-size:14px;font-weight:300;color:var(--sage);line-height:1.7}
+  /* ---------- RESPONSES ---------- */
+  .responses-toggle{
+    margin:30px auto 0;
+    display:block;
+    background:none;
+    border:none;
+    font-family:var(--body);
+    font-size:11px;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--mist);
+    cursor:pointer;
+    text-decoration:underline;
+    text-underline-offset:4px;
+  }
+  .responses-panel{
+    display:none;
+    margin-top:18px;
+    text-align:left;
+    border-top:1px dashed #D8D2C2;
+    padding-top:18px;
+  }
+  .resp-summary{
+    text-align:center;
+    font-size:13px;
+    color:var(--sage);
+    margin-bottom:14px;
+  }
+  .resp-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    padding:9px 4px;
+    border-bottom:1px solid #F0EBDE;
+    font-size:14px;
+  }
+  .resp-item .r-name{color:var(--pine)}
+  .resp-item .r-status{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .r-status.yes{color:var(--sage)}
+  .r-status.no{color:#A05B44}
+  .footer-note{
+    margin-top:34px;
+    font-family:var(--display);
+    font-style:italic;
+    font-size:17px;
+    color:var(--mist);
+  }
+</style>
+
+<div class="invite-root" id="root">
+
+  <!-- ENVELOPE -->
+  <div class="envelope-stage" id="envelopeStage">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the invitation">
+      <div class="env-names">Miguel &amp; Sofia</div>
+      <div class="env-sub">You are invited</div>
+      <div class="seal">M·S</div>
+    </div>
+    <div class="tap-hint">Tap the seal to open</div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card" id="card">
+    <div class="card-inner">
+      <div class="eyebrow">Together with their families</div>
+
+      <div class="leaf-rule" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2C7 7 4 12 4 16c0 3.3 2.7 6 6 6 .7 0 1.4-.1 2-.4.6.3 1.3.4 2 .4 3.3 0 6-2.7 6-6 0-4-3-9-8-14zm0 3.1c3.9 4.3 6 8.2 6 10.9 0 2.2-1.8 4-4 4-.5 0-1-.1-1.4-.3l-.6-.2-.6.2c-.4.2-.9.3-1.4.3-2.2 0-4-1.8-4-4 0-2.7 2.1-6.6 6-10.9z"/></svg>
+      </div>
+
+      <h1 class="names">Miguel Santos<span class="amp">&amp;</span>Sofia Reyes</h1>
+
+      <p class="intro">request the honor of your presence as they exchange vows and begin their forever, surrounded by the people they love most.</p>
+
+      <div class="leaf-rule" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2C7 7 4 12 4 16c0 3.3 2.7 6 6 6 .7 0 1.4-.1 2-.4.6.3 1.3.4 2 .4 3.3 0 6-2.7 6-6 0-4-3-9-8-14z"/></svg>
+      </div>
+
+      <div class="when-where">
+        <div class="ww-block">
+          <div class="ww-label">Ceremony</div>
+          <div class="ww-main">Saturday, December 12, 2026</div>
+          <div class="ww-sub">3:00 in the afternoon · San Agustin Church, Intramuros, Manila</div>
+        </div>
+        <div class="ww-block">
+          <div class="ww-label">Reception</div>
+          <div class="ww-main">6:00 in the evening</div>
+          <div class="ww-sub">The Glass Garden, Pasig City</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-strip">
+      <div class="detail-item">
+        <div class="d-label">Attire</div>
+        <div class="d-val">Formal · Sage green and neutral tones</div>
+      </div>
+      <div class="detail-item">
+        <div class="d-label">Gifts</div>
+        <div class="d-val">Your presence is enough. Monetary gifts are appreciated.</div>
+      </div>
+      <div class="detail-item">
+        <div class="d-label">Note</div>
+        <div class="d-val">This is an intimate celebration. Seats are reserved per invite.</div>
+      </div>
+    </div>
+
+    <div class="card-inner" style="padding-top:6px">
+      <!-- RSVP FORM -->
+      <div class="rsvp" id="rsvpBox">
+        <h3>Kindly Respond</h3>
+        <div class="deadline">On or before November 12, 2026</div>
+
+        <div class="field">
+          <label for="guestName">Full name</label>
+          <input id="guestName" type="text" placeholder="Juan Dela Cruz" maxlength="80">
+        </div>
+
+        <div class="field">
+          <label>Will you attend?</label>
+          <div class="attend-toggle">
+            <button type="button" id="btnYes">Joyfully accepts</button>
+            <button type="button" id="btnNo">Regretfully declines</button>
+          </div>
+        </div>
+
+        <div class="field" id="paxField">
+          <label for="guestCount">Number of guests (including you)</label>
+          <select id="guestCount">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="guestMsg">Message for the couple (optional)</label>
+          <textarea id="guestMsg" rows="2" placeholder="Congratulations!" maxlength="240"></textarea>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" type="button">Send response</button>
+        <div class="form-msg" id="formMsg" role="status"></div>
+      </div>
+
+      <!-- THANK YOU -->
+      <div class="thanks" id="thanksBox" style="display:none">
+        <div class="t-head">Response received</div>
+        <p id="thanksText">Thank you! Miguel and Sofia are excited to celebrate with you.</p>
+      </div>
+
+      <button class="responses-toggle" id="respToggle" type="button">View responses</button>
+      <div class="responses-panel" id="respPanel">
+        <div class="resp-summary" id="respSummary">Loading responses...</div>
+        <div id="respList"></div>
+      </div>
+
+      <div class="footer-note">We can't wait to celebrate with you.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const envelope = document.getElementById('envelope');
+  const envelopeStage = document.getElementById('envelopeStage');
+  const card = document.getElementById('card');
+  const btnYes = document.getElementById('btnYes');
+  const btnNo = document.getElementById('btnNo');
+  const paxField = document.getElementById('paxField');
+  const submitBtn = document.getElementById('submitBtn');
+  const formMsg = document.getElementById('formMsg');
+  const rsvpBox = document.getElementById('rsvpBox');
+  const thanksBox = document.getElementById('thanksBox');
+  const thanksText = document.getElementById('thanksText');
+  const respToggle = document.getElementById('respToggle');
+  const respPanel = document.getElementById('respPanel');
+  const respSummary = document.getElementById('respSummary');
+  const respList = document.getElementById('respList');
+
+  let attending = null;
+
+  function openCard(){
+    envelopeStage.style.display = 'none';
+    card.style.display = 'block';
+  }
+  envelope.addEventListener('click', openCard);
+  envelope.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openCard(); }
+  });
+
+  function selectAttend(val){
+    attending = val;
+    btnYes.classList.toggle('selected', val === true);
+    btnNo.classList.toggle('selected', val === false);
+    paxField.style.display = val === false ? 'none' : 'block';
+  }
+  btnYes.addEventListener('click', function(){ selectAttend(true); });
+  btnNo.addEventListener('click', function(){ selectAttend(false); });
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  submitBtn.addEventListener('click', async function(){
+    const name = document.getElementById('guestName').value.trim();
+    const msg = document.getElementById('guestMsg').value.trim();
+    const pax = attending ? parseInt(document.getElementById('guestCount').value, 10) : 0;
+
+    formMsg.className = 'form-msg';
+    if(!name){
+      formMsg.textContent = 'Please enter your name.';
+      formMsg.classList.add('err');
+      return;
+    }
+    if(attending === null){
+      formMsg.textContent = 'Please choose whether you can attend.';
+      formMsg.classList.add('err');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    formMsg.textContent = 'Sending...';
+
+    const entry = {
+      name: name,
+      attending: attending,
+      pax: pax,
+      message: msg,
+      at: new Date().toISOString()
+    };
+    const key = 'rsvp:' + Date.now() + ':' + Math.random().toString(36).slice(2,7);
+
+    try{
+      const result = await window.storage.set(key, JSON.stringify(entry), true);
+      if(!result){ throw new Error('save failed'); }
+      rsvpBox.style.display = 'none';
+      thanksBox.style.display = 'block';
+      thanksText.textContent = attending
+        ? 'Thank you, ' + name + '! Miguel and Sofia are excited to celebrate with you.'
+        : 'Thank you for letting us know, ' + name + '. You will be missed!';
+    }catch(err){
+      submitBtn.disabled = false;
+      formMsg.textContent = 'Something went wrong while saving. Please try again.';
+      formMsg.classList.add('err');
+    }
+  });
+
+  let panelOpen = false;
+  respToggle.addEventListener('click', async function(){
+    panelOpen = !panelOpen;
+    respPanel.style.display = panelOpen ? 'block' : 'none';
+    respToggle.textContent = panelOpen ? 'Hide responses' : 'View responses';
+    if(panelOpen){ await loadResponses(); }
+  });
+
+  async function loadResponses(){
+    respSummary.textContent = 'Loading responses...';
+    respList.innerHTML = '';
+    let keys = [];
+    try{
+      const listed = await window.storage.list('rsvp:', true);
+      keys = (listed && listed.keys) ? listed.keys : [];
+    }catch(err){
+      keys = [];
+    }
+    if(keys.length === 0){
+      respSummary.textContent = 'No responses yet. Be the first to RSVP!';
+      return;
+    }
+    const entries = [];
+    for(const k of keys){
+      try{
+        const r = await window.storage.get(k, true);
+        if(r && r.value){ entries.push(JSON.parse(r.value)); }
+      }catch(e){ /* skip broken entries */ }
+    }
+    entries.sort(function(a,b){ return (a.at < b.at) ? 1 : -1; });
+    let yes = 0, headcount = 0;
+    entries.forEach(function(e){
+      if(e.attending){ yes++; headcount += (e.pax || 1); }
+    });
+    respSummary.textContent = entries.length + ' response' + (entries.length === 1 ? '' : 's') +
+      ' · ' + yes + ' attending · ' + headcount + ' total guests';
+    respList.innerHTML = entries.map(function(e){
+      return '<div class="resp-item">' +
+        '<span class="r-name">' + esc(e.name) + (e.attending && e.pax > 1 ? ' <small>(+' + (e.pax - 1) + ')</small>' : '') + '</span>' +
+        '<span class="r-status ' + (e.attending ? 'yes' : 'no') + '">' + (e.attending ? 'Attending' : 'Declined') + '</span>' +
+        '</div>';
+    }).join('');
+  }
+})();
+</script>
